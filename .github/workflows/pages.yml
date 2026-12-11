@@ -1,0 +1,48 @@
+name: Deploy Drops
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Package the static site and ZIP downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site/downloads
+          cp -R index.html styles.css app.js assets _site/
+          cp downloads/*.pdf downloads/*.md _site/downloads/
+          gh release download downloads-v1 --repo "$GITHUB_REPOSITORY" \
+            --pattern '*.zip' --dir _site/downloads
+          for pack in abhyuday-3d abhyuday-3d-blender-pack abhyuday-3d-engines abhyuday-3d-lite; do
+            test -s "_site/downloads/$pack.zip"
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
