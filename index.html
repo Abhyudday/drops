@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0e">
+  <meta name="description" content="The Abhyuday × Claude 3D Animation Pack turns one sentence into an animated short. Download the plugin, 68 prompts, and the standalone skill.">
+  <title>Abhyuday × Claude · 3D Animation Pack</title>
+  <link rel="icon" href="assets/avatar.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="identity" href="https://abhyuday.site/" aria-label="Abhyuday Pratap Singh’s portfolio">
+        <img src="assets/avatar.webp" width="36" height="36" alt="">
+        <span><strong>Abhyuday Pratap Singh</strong><small>Software engineer &amp; founder</small></span>
+      </a>
+      <nav aria-label="External links">
+        <a class="portfolio" href="https://abhyuday.site/">Portfolio <span aria-hidden="true">↗</span></a>
+        <a class="social" href="https://x.com/abhyuddayy" target="_blank" rel="noopener noreferrer" aria-label="View @abhyuddayy on X"><span aria-hidden="true">𝕏</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="led"></span> FREE RESOURCE DROP</p>
+        <h1 id="title"><span class="collaboration">Abhyuday <span>×</span> Claude</span>3D Animation Pack</h1>
+        <p class="edition">All-in-One</p>
+        <p class="lead">A Claude plugin that turns one sentence into a finished animated short. 15 styles, from pixel art to low poly 3D, plus a PDF with 68 prompts.</p>
+
+        <div id="gate" class="gate">
+          <ol class="steps" aria-label="Unlock steps">
+            <li id="link-step" aria-current="step"><span>01</span> Paste link</li>
+            <li id="follow-step"><span>02</span> Follow on X</li>
+          </ol>
+          <form id="link-form" novalidate>
+            <label for="post-url">Paste a post link from <strong>@abhyuddayy</strong></label>
+            <div class="link-field">
+              <span class="icon" aria-hidden="true">↗</span>
+              <input type="url" id="post-url" name="post-url" placeholder="x.com/abhyuddayy/status/…" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="link-error">
+              <button type="button" id="paste" class="paste">Paste</button>
+            </div>
+            <p id="link-error" class="form-message" aria-live="polite" hidden></p>
+            <button class="button primary" type="submit">Continue <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+
+        <div id="unlocked" class="gate unlocked" hidden>
+          <p class="eyebrow" tabindex="-1" id="unlock-heading"><span aria-hidden="true">✓</span> PACK UNLOCKED</p>
+          <div class="downloads">
+            <a class="button primary download" href="downloads/abhyuday-3d.zip" download><div><strong>Download the plugin</strong><small>abhyuday-3d.zip · 99 MB</small></div><span aria-hidden="true">↓</span></a>
+            <a class="button secondary download" href="downloads/abhyuday-3d-prompts.pdf" download><div><strong>Download the prompts</strong><small>PDF · 68 prompts on 71 pages</small></div><span aria-hidden="true">↓</span></a>
+            <a class="button secondary download" href="downloads/abhyuday-3d-skill.md" download><div><strong>Download the skill file</strong><small>One .md file · 0.8 MB</small></div><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <p class="hint"><span aria-hidden="true"></span> No email required</p>
+      </div>
+
+      <figure class="art">
+        <div class="video-frame">
+          <video id="hero-video" muted loop playsinline preload="none" poster="assets/animation-demo-poster.webp" aria-label="3D animation demo">
+            <source src="assets/animation-demo.mp4" type="video/mp4">
+          </video>
+          <button class="video-toggle" type="button" aria-label="Play animation" aria-controls="hero-video" hidden></button>
+          <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+        </div>
+        <figcaption>
+          <span class="led"></span> 3D animation demo
+          <a href="https://x.com/whothefukboris/status/2131258925723091110/video/1" target="_blank" rel="noopener noreferrer">Original on X <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div id="pack-details" class="pack-details" hidden>
+      <div>
+        <section class="pack-section" aria-labelledby="setup-title">
+          <h2 id="setup-title">One-time setup</h2>
+          <ol class="setup">
+            <li><strong>Install Node and ffmpeg</strong><p>Both are free. The videos render on your own computer.</p></li>
+            <li><strong>Add the plugin to Claude</strong><p>Open Plugins, choose Add, then Upload plugin, and drop the zip in without unzipping it.</p></li>
+            <li><strong>Optional: Blender</strong><p>For the Blender cartoon style, open Blender with Blender MCP connected and click Allow when Claude asks to control it.</p></li>
+            <li><strong>Run it with one prompt</strong><p>Type <code>/abhyuday-3d</code>, then say what the video is about and how long it should be.</p></li>
+          </ol>
+        </section>
+        <section class="pack-section example" aria-labelledby="example-title">
+          <h2 id="example-title">Then try this</h2>
+          <code>/abhyuday-3d make a 45 s low poly short about why casinos have no clocks</code>
+        </section>
+      </div>
+      <section class="pack-section" aria-labelledby="optional-title">
+        <h2 id="optional-title">Optional packs</h2>
+        <div class="downloads">
+          <a class="button secondary download" href="downloads/abhyuday-3d-blender-pack.zip" download><div><strong>Blender cartoon pack</strong><small>Optional · 123 MB</small></div><span aria-hidden="true">↓</span></a>
+          <a class="button secondary download" href="downloads/abhyuday-3d-lite.zip" download><div><strong>Lite plugin without engines</strong><small>0.4 MB</small></div><span aria-hidden="true">↓</span></a>
+          <a class="button secondary download" href="downloads/abhyuday-3d-engines.zip" download><div><strong>Engines only</strong><small>For the lite plugin · 98 MB</small></div><span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell footer">
+    <a href="https://abhyuday.site/">Abhyuday Pratap Singh</a>
+    <a href="https://x.com/abhyuddayy" target="_blank" rel="noopener noreferrer">@abhyuddayy <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <dialog id="follow-dialog" aria-labelledby="follow-title" aria-describedby="follow-copy">
+    <form method="dialog"><button class="close" aria-label="Close follow prompt">×</button></form>
+    <img class="dialog-avatar" src="assets/avatar.webp" width="52" height="52" alt="">
+    <p class="eyebrow"><span class="led"></span> FINAL STEP</p>
+    <h2 id="follow-title">Follow @abhyuddayy</h2>
+    <p id="follow-copy">Follow on X, then return here to unlock the pack.</p>
+    <a id="follow-link" class="button primary" href="https://x.com/intent/follow?screen_name=abhyuddayy" target="_blank" rel="noopener noreferrer" autofocus><span aria-hidden="true">𝕏</span> Follow on X <span aria-hidden="true">↗</span></a>
+    <button id="confirm-follow" class="button secondary" type="button" disabled>I’ve followed · Unlock <span aria-hidden="true">→</span></button>
+  </dialog>
+</body>
+</html>
